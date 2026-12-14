@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You So Much My Kuchu Puchu Swastika ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
+    color: white;
+    text-align: center;
+}
+
+/* Main Card */
+.card {
+    width: 90%;
+    max-width: 400px;
+    padding: 35px 20px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    z-index: 2;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px white; }
+    to { text-shadow: 0 0 20px #fff, 0 0 30px #ff1744; }
+}
+
+/* Heartbeat */
+.heart {
+    font-size: 90px;
+    margin: 20px 0;
+    display: inline-block;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: #ff1744;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Floating Hearts */
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media(max-width: 480px) {
+    h1 { font-size: 27px; }
+    .heart { font-size: 75px; }
+    .message { font-size: 15px; }
+    .card { padding: 30px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>I Love You So So So Much 😘</h1>
+
+    <div class="heart">❤️</div>
+
+    <p class="message">
+        I Just Can't Live Without You My Betuu 😚
+        And I Don't Want To Live Without You 💕
+        <br><br>
+        You And Yout Innocent Smile Is My Responsibility My Queen 🤗
+        You Are Only Only Only Only Mine 🥰
+    </p>
+
+    <h2>Soni Is Also After ME 💖 </h2>
+
+    <button onclick="showLove()">
+        Click for a Surprise 💌
+    </button>
+
+    <p id="surprise" style="margin-top:20px;"></p>
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.innerHTML = ["❤️", "💕", "💖", "💗", "💘"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+// Floating hearts continuously
+setInterval(createHeart, 350);
+
+// Surprise button
+function showLove() {
+    document.getElementById("surprise").innerHTML =
+        "You were special for me yesterday,You are special for me today and always! ❤️🥰";
+    
+    for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+</script>
+
+</body>
+</html>
